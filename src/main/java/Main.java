@@ -1,6 +1,7 @@
 import java.awt.*;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.UnsupportedFlavorException;
+import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 
@@ -8,9 +9,13 @@ public class Main {
     public static void main(String[] args) throws AWTException, IOException, UnsupportedFlavorException {
         Robot robot = new Robot();
 
+        // Establish window focus where the mouse pointer is...
+        robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
+        robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
+
         for (int i = 3 ; i >= 1 ; i--) {
             System.out.println("Pasting in... " + i);
-            robot.delay(1000);
+//            robot.delay(1000);
         }
 
         System.out.println("PasteByTyping getting clipboard...");
