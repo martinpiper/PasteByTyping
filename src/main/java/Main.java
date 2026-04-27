@@ -24,6 +24,29 @@ public class Main {
         System.out.println("Clipboard: " + data);
 
         for (char c : data.toCharArray()) {
+            // Handle some shifted characters
+            if (c == '#') {
+                shiftedType(robot,KeyEvent.VK_3);
+                continue;
+            }
+            if (c == '$') {
+                shiftedType(robot,KeyEvent.VK_4);
+                continue;
+            }
+            if (c == '(') {
+                shiftedType(robot,KeyEvent.VK_9);
+                continue;
+            }
+            if (c == ')') {
+                shiftedType(robot,KeyEvent.VK_0);
+                continue;
+            }
+
+            // Return/newline... Extra delay
+            if (c == 0x0a || c == 0x0d) {
+                robot.delay(50);
+            }
+
             try {
 //                System.out.println("Processing char "+ (int) c +" '" + c + "'");
                 boolean shiftPressed = false;
@@ -47,14 +70,20 @@ public class Main {
                     robot.keyRelease(KeyEvent.VK_SHIFT);
                     robot.delay(10);
                 }
+                continue;
             } catch (IllegalArgumentException e) {
                 System.out.println("Key code exception for character num "+ (int) c +" '" + c + "'");
             }
-
-            // Return/newline...
-            if (c == 0x0a || c == 0x0d) {
-                robot.delay(50);
-            }
         }
+    }
+
+    private static void shiftedType(Robot robot, int key) {
+        robot.keyPress(KeyEvent.VK_SHIFT);
+        robot.delay(20);
+        robot.keyPress(key);
+        robot.delay(20);
+        robot.keyRelease(key);
+        robot.keyRelease(KeyEvent.VK_SHIFT);
+        robot.delay(20);
     }
 }
